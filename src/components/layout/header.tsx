@@ -25,7 +25,7 @@ export default function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <span className="font-extrabold font-headline inline-block text-2xl tracking-tight">yCampus</span>
+            <span className="font-extrabold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
           </Link>
           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
             {navItems.map((item) => (
