@@ -42,7 +42,9 @@ export default function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-           <Button variant="outline" className="hidden sm:inline-flex">List a Property</Button>
+           <Button variant="outline" className="hidden sm:inline-flex" asChild>
+            <Link href="/list-property">List a Property</Link>
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -90,7 +92,9 @@ export default function Header() {
                           </Link>
                         ))}
                     </nav>
-                    <Button variant="outline" className="w-full mt-6">List a Property</Button>
+                    <Button variant="outline" className="w-full mt-6" asChild>
+                      <Link href="/list-property">List a Property</Link>
+                    </Button>
                 </SheetContent>
             </Sheet>
           </div>
