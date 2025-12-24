@@ -1,8 +1,22 @@
+'use client';
+
+import { useState } from 'react';
 import PropertyCard from "@/components/property-card";
 import { dummyProperties } from "@/lib/dummy-data";
 import { Button } from "@/components/ui/button";
 
+const ITEMS_PER_PAGE = 3;
+
 export default function AllPropertiesPage() {
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+
+  const handleLoadMore = () => {
+    setVisibleCount((prevCount) => prevCount + ITEMS_PER_PAGE);
+  };
+
+  const visibleProperties = dummyProperties.slice(0, visibleCount);
+  const canLoadMore = visibleCount < dummyProperties.length;
+
   return (
     <div className="container mx-auto py-16 md:py-24">
       <div className="text-center mb-12">
@@ -14,15 +28,17 @@ export default function AllPropertiesPage() {
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {dummyProperties.map((property) => (
+        {visibleProperties.map((property) => (
           <PropertyCard key={property.id} property={property} />
         ))}
       </div>
-       <div className="text-center mt-12">
-            <Button size="lg">
+       {canLoadMore && (
+        <div className="text-center mt-12">
+            <Button size="lg" onClick={handleLoadMore}>
               Load More
             </Button>
         </div>
+       )}
     </div>
   );
 }
