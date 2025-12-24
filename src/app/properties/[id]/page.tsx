@@ -11,6 +11,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { BedDouble, MapPin, Star, ShieldCheck, Phone, CalendarCheck, Send, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 
@@ -154,10 +155,28 @@ export default function PropertyDetailPage({ params }: { params: { id: string } 
                                     </Button>
                                 </div>
                             </div>
-                            <Button onClick={handleBookInspection} className="w-full">
-                                <CalendarCheck className="mr-2 h-5 w-5" />
-                                Book Inspection
-                            </Button>
+                            <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <Button className="w-full">
+                                        <CalendarCheck className="mr-2 h-5 w-5" />
+                                        Book Inspection
+                                    </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Confirm Inspection Booking</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            A non-refundable fee of ₦1,000 is required to book an inspection. This is to ensure only serious inquiries are made. Do you want to proceed?
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleBookInspection}>
+                                            Pay ₦1,000 & Book
+                                        </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </DialogContent>
                     </Dialog>
                 </CardContent>
