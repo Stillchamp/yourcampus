@@ -6,6 +6,7 @@ import type { Property } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 type PropertyCardProps = {
   property: Property;
@@ -22,14 +23,16 @@ export default function PropertyCard({ property }: PropertyCardProps) {
     <Card className="overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 group">
       <CardContent className="p-0">
         <div className="relative">
-          <Image
-            src={property.images[0]}
-            alt={property.title}
-            width={600}
-            height={400}
-            className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300"
-            data-ai-hint={property.imageHints[0]}
-          />
+          <Link href={`/properties/${property.id}`}>
+            <Image
+              src={property.images[0]}
+              alt={property.title}
+              width={600}
+              height={400}
+              className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300"
+              data-ai-hint={property.imageHints[0]}
+            />
+          </Link>
           {property.verified && (
             <Badge variant="secondary" className="absolute top-3 right-3 bg-primary/80 text-primary-foreground backdrop-blur-sm">
               <ShieldCheck className="w-4 h-4 mr-1" />
@@ -77,7 +80,9 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                     </div>
                 </div>
             </div>
-            <Button variant="outline" size="sm">View Details</Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/properties/${property.id}`}>View Details</Link>
+            </Button>
           </div>
         </div>
       </CardContent>

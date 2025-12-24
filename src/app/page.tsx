@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import PropertyCard from "@/components/property-card";
 import { dummyProperties } from "@/lib/dummy-data";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -31,7 +32,7 @@ export default function Home() {
       </section>
 
       {/* Property Listings Section */}
-      <section className="py-16 md:py-24">
+      <section id="properties" className="py-16 md:py-24">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold font-headline text-center mb-12">
             Featured Properties
@@ -42,8 +43,10 @@ export default function Home() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button size="lg" variant="outline">
-              View All Properties
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/properties">
+                View All Properties
+              </Link>
             </Button>
           </div>
         </div>

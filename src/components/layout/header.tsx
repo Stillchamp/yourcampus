@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 
 export default function Header() {
   const navItems = [
-    { label: 'Properties', href: '/' },
+    { label: 'Properties', href: '/properties' },
     { label: 'Roommate Finder', href: '/roommate-finder' },
     { label: 'About', href: '#' },
     { label: 'Contact', href: '#' },
