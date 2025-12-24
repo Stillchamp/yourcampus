@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import Header from '@/components/layout/header';
 
 export const metadata: Metadata = {
-  title: 'Campus Cribs',
+  title: 'YourCampus',
   description: 'Your Home, Your Roommates, Your Choice.',
 };
 

@@ -14,7 +14,7 @@ export default function ListPropertyPage() {
                   List Your Property
               </h1>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                  Fill out the form below to list your property on Campus Cribs and reach thousands of students.
+                  Fill out the form below to list your property on YourCampus and reach thousands of students.
               </p>
           </div>
           <ListPropertyForm />
