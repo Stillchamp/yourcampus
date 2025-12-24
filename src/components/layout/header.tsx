@@ -27,52 +27,53 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        {/* Mobile Menu */}
-        <div className="md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-full max-w-sm pr-0">
-              <Link href="/" className="mr-6 flex items-center space-x-2 px-6">
-                <span className="font-bold text-xl font-headline inline-block text-primary">YourCampus</span>
-              </Link>
-              <div className="mt-8 flex flex-col space-y-2">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="flex items-center gap-4 px-6 py-3 text-lg font-medium text-foreground/70 transition-colors hover:text-primary hover:bg-muted"
-                  >
-                    <item.icon className="h-5 w-5" />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-
-        {/* Desktop Logo & Navigation */}
-        <div className="mr-4 hidden md:flex items-center">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+        <div className="mr-4 flex items-center">
+          {/* Mobile Menu */}
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-full max-w-sm pr-0">
+                <Link href="/" className="mr-6 flex items-center space-x-2 px-6">
+                  <span className="font-bold text-xl font-headline inline-block text-primary">YourCampus</span>
+                </Link>
+                <div className="mt-8 flex flex-col space-y-2">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="flex items-center gap-4 px-6 py-3 text-lg font-medium text-foreground/70 transition-colors hover:text-primary hover:bg-muted"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+          {/* Desktop Logo */}
+          <Link href="/" className="hidden md:flex items-center space-x-2">
             <span className="font-bold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
           </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
-            {navItems.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="transition-colors hover:text-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
         </div>
+        
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="transition-colors hover:text-primary"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Actions & User Menu */}
         <div className="flex flex-1 items-center justify-end space-x-4">
