@@ -1,3 +1,5 @@
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,8 +14,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Menu, LayoutGrid, DollarSign, Settings, LogOut, Home, Users, PlusCircle } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { VisuallyHidden } from '../ui/visually-hidden';
+import { useState } from 'react';
 
 export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const navItems = [
     { label: 'Properties', href: '/properties', icon: Home },
     { label: 'Roommate Finder', href: '/roommate-finder', icon: Users },
@@ -26,11 +31,15 @@ export default function Header() {
     { label: 'Settings', href: '#', icon: Settings },
   ];
 
+  const handleLinkClick = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <div className="md:hidden">
-          <Sheet>
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
@@ -43,7 +52,7 @@ export default function Header() {
                   <VisuallyHidden>Main Navigation</VisuallyHidden>
                 </SheetTitle>
               </SheetHeader>
-              <Link href="/" className="mr-6 flex items-center space-x-2 px-6">
+              <Link href="/" className="mr-6 flex items-center space-x-2 px-6" onClick={handleLinkClick}>
                 <span className="font-bold text-xl font-headline inline-block text-primary">YourCampus</span>
               </Link>
               <div className="mt-8 flex flex-col space-y-2">
@@ -52,6 +61,7 @@ export default function Header() {
                     key={item.label}
                     href={item.href}
                     className="flex items-center gap-4 px-6 py-3 text-lg font-medium text-foreground/70 transition-colors hover:text-primary hover:bg-muted"
+                    onClick={handleLinkClick}
                   >
                     <item.icon className="h-5 w-5" />
                     {item.label}
@@ -62,7 +72,7 @@ export default function Header() {
           </Sheet>
         </div>
 
-        <div className="flex-1 flex items-center md:gap-6">
+        <div className="flex flex-1 items-center md:gap-6">
           <Link href="/" className="flex items-center space-x-2 md:ml-0 ml-4">
               <span className="font-bold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
           </Link>
