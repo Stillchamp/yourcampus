@@ -9,7 +9,7 @@ import {
   DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Building2, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 
 export default function Header() {
@@ -25,8 +25,7 @@ export default function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Building2 className="h-6 w-6 text-primary" />
-            <span className="font-extrabold font-headline inline-block text-xl tracking-tight">yCampus</span>
+            <span className="font-extrabold font-headline inline-block text-2xl tracking-tight">yCampus</span>
           </Link>
           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
             {navItems.map((item) => (
