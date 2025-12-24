@@ -1,3 +1,13 @@
+
+export type Review = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  rating: number;
+  comment: string;
+  date: string;
+};
+
 export type Property = {
   id: string;
   title: string;
@@ -18,6 +28,7 @@ export type Property = {
     rating: number;
     avatarUrl: string;
   };
+  reviews?: Review[];
 };
 
 export type RoommateProfile = {

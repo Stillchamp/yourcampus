@@ -8,13 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { BedDouble, MapPin, Star, ShieldCheck, Phone, CalendarCheck, Send, MessageSquare } from 'lucide-react';
+import { BedDouble, MapPin, Star, ShieldCheck, CalendarCheck, Send, MessageSquare, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { use } from 'react';
+import { Separator } from '@/components/ui/separator';
 
 export default function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
@@ -37,6 +38,22 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
         description: `Your request to inspect "${property.title}" has been sent to the agent.`,
     });
   }
+  
+  const renderStars = (rating: number) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <Star
+          key={i}
+          className={cn(
+            'w-4 h-4',
+            i <= rating ? 'text-yellow-500 fill-yellow-500' : 'text-gray-300'
+          )}
+        />
+      );
+    }
+    return stars;
+  };
 
   return (
     <div className="container mx-auto py-12 md:py-16">
@@ -103,6 +120,43 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                 <p className="text-muted-foreground">{property.description}</p>
               </CardContent>
             </Card>
+
+            {/* Reviews Section */}
+            {property.reviews && property.reviews.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <MessageCircle className="mr-2 h-6 w-6 text-primary"/>
+                    Past Tenant Reviews
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {property.reviews.map((review, index) => (
+                    <div key={review.id}>
+                      <div className="flex items-start gap-4">
+                        <Avatar className="h-12 w-12 border-2 border-primary/10">
+                          <AvatarImage src={review.avatarUrl} alt={review.name} />
+                          <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-bold">{review.name}</p>
+                              <p className="text-xs text-muted-foreground">{review.date}</p>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              {renderStars(review.rating)}
+                            </div>
+                          </div>
+                          <p className="mt-2 text-muted-foreground">{review.comment}</p>
+                        </div>
+                      </div>
+                      {index < property.reviews!.length - 1 && <Separator className="mt-6" />}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
           </div>
         </div>
 

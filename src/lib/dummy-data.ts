@@ -62,7 +62,25 @@ export const dummyProperties: Property[] = [
       email: 'funke.adewale@ycampus.com',
       rating: 4.9,
       avatarUrl: 'https://picsum.photos/seed/agent3/100/100'
-    }
+    },
+    reviews: [
+      {
+        id: 'rev-1',
+        name: 'David Adeleke',
+        avatarUrl: 'https://picsum.photos/seed/rev1/100/100',
+        rating: 4,
+        comment: "Great value for the money. The room was exactly as described and Funke was a very responsive agent. The only downside is the shared bathroom can get busy in the mornings.",
+        date: '3 months ago'
+      },
+      {
+        id: 'rev-2',
+        name: 'Samuel Ojo',
+        avatarUrl: 'https://picsum.photos/seed/rev2/100/100',
+        rating: 5,
+        comment: "Perfect location, can't be closer to campus. My roommate was cool and we got along well. Highly recommend for any first-year student.",
+        date: '1 year ago'
+      }
+    ]
   },
   {
     id: 'prop-4',
@@ -104,7 +122,17 @@ export const dummyProperties: Property[] = [
       email: 'bisi.alawiye@ycampus.com',
       rating: 4.8,
       avatarUrl: 'https://picsum.photos/seed/agent1/100/100'
-    }
+    },
+    reviews: [
+      {
+        id: 'rev-3',
+        name: 'Anita Okoye',
+        avatarUrl: 'https://picsum.photos/seed/rev3/100/100',
+        rating: 5,
+        comment: "Best place I've stayed in my 4 years. The agent's description was spot on. Constant power and water, which is a luxury. Worth every penny.",
+        date: '8 months ago'
+      }
+    ]
   },
   {
     id: 'prop-6',
