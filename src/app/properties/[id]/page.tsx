@@ -1,3 +1,5 @@
+'use client';
+
 import { dummyProperties } from '@/lib/dummy-data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -6,12 +8,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { BedDouble, MapPin, Star, ShieldCheck, Phone } from 'lucide-react';
+import { BedDouble, MapPin, Star, ShieldCheck, Phone, CalendarCheck, Send, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PropertyDetailPage({ params }: { params: { id: string } }) {
   const property = dummyProperties.find((p) => p.id === params.id);
+  const { toast } = useToast();
 
   if (!property) {
     notFound();
@@ -22,6 +27,13 @@ export default function PropertyDetailPage({ params }: { params: { id: string } 
     booked: 'bg-yellow-100 text-yellow-800 border-yellow-200',
     rented: 'bg-red-100 text-red-800 border-red-200',
   };
+  
+  const handleBookInspection = () => {
+    toast({
+        title: 'Inspection Booked!',
+        description: `Your request to inspect "${property.title}" has been sent to the agent.`,
+    });
+  }
 
   return (
     <div className="container mx-auto py-12 md:py-16">
@@ -115,12 +127,39 @@ export default function PropertyDetailPage({ params }: { params: { id: string } 
                             </div>
                         </div>
                     </div>
-                    <Button asChild className="w-full mt-6 h-12 text-lg bg-accent hover:bg-accent/90">
-                      <Link href={`mailto:${property.agent.email}?subject=Inquiry about ${property.title}`}>
-                        <Phone className="mr-2 h-5 w-5" />
-                        Contact Agent
-                      </Link>
-                    </Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button className="w-full mt-6 h-12 text-lg bg-accent hover:bg-accent/90">
+                                <MessageSquare className="mr-2 h-5 w-5" />
+                                Contact Agent
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-[425px]">
+                            <DialogHeader>
+                                <DialogTitle>Chat with {property.agent.name}</DialogTitle>
+                                <DialogDescription>
+                                    Ask questions or book an inspection for "{property.title}".
+                                </DialogDescription>
+                            </DialogHeader>
+                            <div className="grid gap-4 py-4">
+                                <div className="p-4 bg-muted/50 rounded-lg min-h-[200px] flex flex-col justify-end">
+                                    <p className="text-sm p-2 rounded-lg bg-primary text-primary-foreground self-start max-w-[80%]">
+                                        Hi {property.agent.name}, I'm interested in the "{property.title}" listing. Is it still available?
+                                    </p>
+                                </div>
+                                <div className="relative">
+                                    <Textarea placeholder="Type your message..." className="pr-12" />
+                                    <Button size="icon" variant="ghost" className="absolute top-1/2 right-2 -translate-y-1/2">
+                                        <Send className="h-5 w-5 text-muted-foreground" />
+                                    </Button>
+                                </div>
+                            </div>
+                            <Button onClick={handleBookInspection} className="w-full">
+                                <CalendarCheck className="mr-2 h-5 w-5" />
+                                Book Inspection
+                            </Button>
+                        </DialogContent>
+                    </Dialog>
                 </CardContent>
             </Card>
         </div>
