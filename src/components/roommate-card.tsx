@@ -3,7 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import type { RoommateProfile } from '@/lib/types';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Send } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
+import { Textarea } from './ui/textarea';
 
 type RoommateCardProps = {
   roommate: RoommateProfile;
@@ -30,10 +32,35 @@ export default function RoommateCard({ roommate }: RoommateCardProps) {
         <CardDescription className="italic">"{roommate.profile}"</CardDescription>
       </CardContent>
       <CardFooter>
-        <Button className="w-full bg-accent hover:bg-accent/90">
-          <MessageSquare className="mr-2 h-4 w-4" />
-          Connect
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="w-full bg-accent hover:bg-accent/90">
+              <MessageSquare className="mr-2 h-4 w-4" />
+              Connect
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Chat with {roommate.name}</DialogTitle>
+              <DialogDescription>
+                Break the ice and see if you'd be great roommates!
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="p-4 bg-muted/50 rounded-lg min-h-[200px] flex flex-col justify-end">
+                <p className="text-sm p-2 rounded-lg bg-primary text-primary-foreground self-start max-w-[80%]">
+                  Hey {roommate.name}, I saw your profile on yCampus. Looks like we might be a good match as roommates!
+                </p>
+              </div>
+              <div className="relative">
+                <Textarea placeholder="Type your message..." className="pr-12" />
+                <Button size="icon" variant="ghost" className="absolute top-1/2 right-2 -translate-y-1/2">
+                  <Send className="h-5 w-5 text-muted-foreground" />
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </CardFooter>
     </Card>
   );
