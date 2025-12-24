@@ -14,9 +14,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { use } from 'react';
 
-export default function PropertyDetailPage({ params }: { params: { id: string } }) {
-  const property = dummyProperties.find((p) => p.id === params.id);
+export default function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
+  const property = dummyProperties.find((p) => p.id === resolvedParams.id);
   const { toast } = useToast();
 
   if (!property) {
