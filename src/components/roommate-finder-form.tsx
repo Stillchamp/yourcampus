@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { findRoommates } from '@/app/roommate-finder/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,7 +39,7 @@ function SubmitButton() {
 }
 
 export function RoommateFinderForm() {
-  const [state, formAction] = useFormState(findRoommates, initialState);
+  const [state, formAction] = useActionState(findRoommates, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
