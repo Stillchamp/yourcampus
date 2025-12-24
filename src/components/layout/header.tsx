@@ -9,7 +9,7 @@ import {
   DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Menu, LayoutGrid, DollarSign, Settings, LogOut, Home, Users } from 'lucide-react';
+import { Menu, LayoutGrid, DollarSign, Settings, LogOut, Home, Users, PlusCircle } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { VisuallyHidden } from '../ui/visually-hidden';
 
@@ -17,6 +17,7 @@ export default function Header() {
   const navItems = [
     { label: 'Properties', href: '/properties', icon: Home },
     { label: 'Roommate Finder', href: '/roommate-finder', icon: Users },
+    { label: 'List a Property', href: '/list-property', icon: PlusCircle, mobileOnly: true },
   ];
 
   const userMenuItems = [
@@ -28,18 +29,6 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger asChild>
@@ -73,10 +62,21 @@ export default function Header() {
           </Sheet>
         </div>
 
-        <div className="flex-1 flex justify-center md:justify-start">
-            <Link href="/" className="flex items-center space-x-2 md:ml-6">
-                <span className="font-bold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
-            </Link>
+        <div className="flex-1 flex items-center md:gap-6">
+          <Link href="/" className="flex items-center space-x-2 md:ml-0 ml-4">
+              <span className="font-bold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
+          </Link>
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+            {navItems.filter(item => !item.mobileOnly).map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="transition-colors hover:text-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
         
         {/* Actions & User Menu */}
