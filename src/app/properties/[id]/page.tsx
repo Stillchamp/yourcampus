@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { BedDouble, MapPin, Star, ShieldCheck, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 export default function PropertyDetailPage({ params }: { params: { id: string } }) {
   const property = dummyProperties.find((p) => p.id === params.id);
@@ -114,9 +115,11 @@ export default function PropertyDetailPage({ params }: { params: { id: string } 
                             </div>
                         </div>
                     </div>
-                     <Button className="w-full mt-6 h-12 text-lg bg-accent hover:bg-accent/90">
+                    <Button asChild className="w-full mt-6 h-12 text-lg bg-accent hover:bg-accent/90">
+                      <Link href={`mailto:${property.agent.email}?subject=Inquiry about ${property.title}`}>
                         <Phone className="mr-2 h-5 w-5" />
                         Contact Agent
+                      </Link>
                     </Button>
                 </CardContent>
             </Card>

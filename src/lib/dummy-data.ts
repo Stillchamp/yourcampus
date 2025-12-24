@@ -17,6 +17,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['modern apartment', 'clean kitchen', 'tidy bathroom'],
     agent: {
       name: 'Bisi Alawiye',
+      email: 'bisi.alawiye@ycampus.com',
       rating: 4.8,
       avatarUrl: 'https://picsum.photos/seed/agent1/100/100'
     }
@@ -37,6 +38,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['bright room', 'student lounge'],
     agent: {
       name: 'Tunde Bakare',
+      email: 'tunde.bakare@ycampus.com',
       rating: 4.5,
       avatarUrl: 'https://picsum.photos/seed/agent2/100/100'
     }
@@ -57,6 +59,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['bunk beds'],
     agent: {
       name: 'Funke Adewale',
+      email: 'funke.adewale@ycampus.com',
       rating: 4.9,
       avatarUrl: 'https://picsum.photos/seed/agent3/100/100'
     }
@@ -77,6 +80,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['simple bedroom'],
     agent: {
       name: 'Tunde Bakare',
+      email: 'tunde.bakare@ycampus.com',
       rating: 4.5,
       avatarUrl: 'https://picsum.photos/seed/agent2/100/100'
     }
@@ -97,6 +101,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['studio apartment'],
     agent: {
       name: 'Bisi Alawiye',
+      email: 'bisi.alawiye@ycampus.com',
       rating: 4.8,
       avatarUrl: 'https://picsum.photos/seed/agent1/100/100'
     }
@@ -117,6 +122,7 @@ export const dummyProperties: Property[] = [
     imageHints: ['apartment balcony'],
     agent: {
       name: 'Funke Adewale',
+      email: 'funke.adewale@ycampus.com',
       rating: 4.9,
       avatarUrl: 'https://picsum.photos/seed/agent3/100/100'
     }

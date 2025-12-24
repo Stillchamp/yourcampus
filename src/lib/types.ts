@@ -14,6 +14,7 @@ export type Property = {
   imageHints: string[];
   agent: {
     name: string;
+    email: string;
     rating: number;
     avatarUrl: string;
   };
