@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "Default user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY1MDkwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "agent-1",
+      "description": "Agent Bisi Alawiye",
+      "imageUrl": "https://images.unsplash.com/photo-1563178406-4cdc2923acbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2NjU4NzA5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "agent-2",
+      "description": "Agent Tunde Bakare",
+      "imageUrl": "https://images.unsplash.com/photo-1720672284660-cfecee298779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY2NTQyMjI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man professional"
+    },
+    {
+      "id": "agent-3",
+      "description": "Agent Funke Adewale",
+      "imageUrl": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGdsYXNzZXN8ZW58MHx8fHwxNzY2NTgzNDEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman glasses"
+    },
+    {
+      "id": "property-1-1",
+      "description": "Exterior of a modern apartment building",
+      "imageUrl": "https://images.unsplash.com/photo-1664892798972-079f15663b16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzY2NTc1NDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern apartment"
+    },
+    {
+      "id": "property-1-2",
+      "description": "Clean kitchen in modern apartment",
+      "imageUrl": "https://images.unsplash.com/photo-1597962261938-8714a29fa42c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbGVhbiUyMGtpdGNoZW58ZW58MHx8fHwxNzY2NTEyOTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clean kitchen"
+    },
+    {
+      "id": "property-1-3",
+      "description": "Tidy bathroom in modern apartment",
+      "imageUrl": "https://images.unsplash.com/photo-1678924133506-7508daa13c7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0aWR5JTIwYmF0aHJvb218ZW58MHx8fHwxNzY2NTkxMTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tidy bathroom"
+    },
+    {
+      "id": "property-2-1",
+      "description": "Spacious single room with large window",
+      "imageUrl": "https://images.unsplash.com/photo-1646592491525-1d4abf467273?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmlnaHQlMjByb29tfGVufDB8fHx8MTc2NjU5MTEzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bright room"
+    },
+    {
+      "id": "property-2-2",
+      "description": "Shared living area in student lodge",
+      "imageUrl": "https://images.unsplash.com/photo-1563722897-e6dac3cec340?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHVkZW50JTIwbG91bmdlfGVufDB8fHx8MTc2NjU3MjY3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student lounge"
+    },
+    {
+      "id": "property-3-1",
+      "description": "Premium shared room with bunk beds",
+      "imageUrl": "https://images.unsplash.com/photo-1758204055017-1f83b2c256a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxidW5rJTIwYmVkc3xlbnwwfHx8fDE3NjY1MTQ3NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bunk beds"
+    },
+    {
+      "id": "property-4-1",
+      "description": "Affordable single room near campus",
+      "imageUrl": "https://images.unsplash.com/photo-1631795559143-f3358a656cec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaW1wbGUlMjBiZWRyb29tfGVufDB8fHx8MTc2NjU5MTEzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "simple bedroom"
+    },
+    {
+      "id": "property-5-1",
+      "description": "Modern self-contained studio",
+      "imageUrl": "https://images.unsplash.com/photo-1633505765486-e404bbbec654?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdHVkaW8lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzY2NTU4OTY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "studio apartment"
+    },
+    {
+      "id": "property-6-1",
+      "description": "Lodge exterior with balcony",
+      "imageUrl": "https://images.unsplash.com/photo-1693585576674-2e1b7166f583?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXBhcnRtZW50JTIwYmFsY29ueXxlbnwwfHx8fDE3NjY1Mzg0NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment balcony"
+    }
+  ]
 }
