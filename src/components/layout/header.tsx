@@ -9,25 +9,59 @@ import {
   DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Menu } from 'lucide-react';
+import { Menu, LayoutGrid, DollarSign, Settings, LogOut, Home, Users } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 
 export default function Header() {
   const navItems = [
-    { label: 'Properties', href: '/properties' },
-    { label: 'Roommate Finder', href: '/roommate-finder' },
-    { label: 'About', href: '#' },
-    { label: 'Contact', href: '#' },
+    { label: 'Properties', href: '/properties', icon: Home },
+    { label: 'Roommate Finder', href: '/roommate-finder', icon: Users },
+  ];
+
+  const userMenuItems = [
+    { label: 'Profile', href: '#', icon: LayoutGrid },
+    { label: 'Bookings', href: '#', icon: DollarSign },
+    { label: 'Settings', href: '#', icon: Settings },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center">
-        <div className="mr-4 flex items-center">
+      <div className="container flex h-16 items-center">
+        {/* Mobile Menu */}
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Toggle Menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-full max-w-sm pr-0">
+              <Link href="/" className="mr-6 flex items-center space-x-2 px-6">
+                <span className="font-bold text-xl font-headline inline-block text-primary">YourCampus</span>
+              </Link>
+              <div className="mt-8 flex flex-col space-y-2">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="flex items-center gap-4 px-6 py-3 text-lg font-medium text-foreground/70 transition-colors hover:text-primary hover:bg-muted"
+                  >
+                    <item.icon className="h-5 w-5" />
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+
+        {/* Desktop Logo & Navigation */}
+        <div className="mr-4 hidden md:flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <span className="font-extrabold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
+            <span className="font-bold font-headline inline-block text-2xl tracking-tight text-primary">YourCampus</span>
           </Link>
-          <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+          <nav className="flex items-center space-x-6 text-sm font-medium">
             {navItems.map((item) => (
               <Link
                 key={item.label}
@@ -40,16 +74,17 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="flex flex-1 items-center justify-end space-x-2">
-           <Button variant="outline" className="hidden sm:inline-flex" asChild>
+        {/* Actions & User Menu */}
+        <div className="flex flex-1 items-center justify-end space-x-4">
+           <Button className="hidden sm:inline-flex bg-accent hover:bg-accent/90" asChild>
             <Link href="/list-property">List a Property</Link>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                <Avatar className="h-8 w-8">
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                <Avatar className="h-10 w-10">
                   <AvatarImage src="https://picsum.photos/seed/user-avatar-1/100/100" alt="User Avatar" />
-                  <AvatarFallback>U</AvatarFallback>
+                  <AvatarFallback>JD</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
@@ -63,41 +98,21 @@ export default function Header() {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Profile</DropdownMenuItem>
-              <DropdownMenuItem>Bookings</DropdownMenuItem>
-              <DropdownMenuItem>Settings</DropdownMenuItem>
+              {userMenuItems.map((item) => (
+                <DropdownMenuItem key={item.label} asChild>
+                    <Link href={item.href}>
+                        <item.icon className="mr-2 h-4 w-4" />
+                        <span>{item.label}</span>
+                    </Link>
+                </DropdownMenuItem>
+              ))}
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Log out</DropdownMenuItem>
+              <DropdownMenuItem>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Log out</span>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          
-          <div className="md:hidden">
-            <Sheet>
-                <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <Menu className="h-6 w-6" />
-                        <span className="sr-only">Toggle Menu</span>
-                    </Button>
-                </SheetTrigger>
-                <SheetContent side="right">
-                    <nav className="grid gap-6 text-lg font-medium mt-8">
-                         {navItems.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            className="transition-colors hover:text-primary"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                    </nav>
-                    <Button variant="outline" className="w-full mt-6" asChild>
-                      <Link href="/list-property">List a Property</Link>
-                    </Button>
-                </SheetContent>
-            </Sheet>
-          </div>
-
         </div>
       </div>
     </header>
