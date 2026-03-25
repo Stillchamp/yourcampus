@@ -1,17 +1,25 @@
-
 import { Loader2 } from "lucide-react";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/80 backdrop-blur-sm">
-      <div className="flex flex-col items-center gap-4">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/80 backdrop-blur-md">
+      <div className="flex flex-col items-center gap-6">
         <div className="relative">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <div className="absolute inset-0 h-12 w-12 animate-ping rounded-full border-2 border-primary/20"></div>
+          {/* Main Spinner */}
+          <Loader2 className="h-16 w-16 animate-spin text-primary transition-colors" />
+          
+          {/* Outer Ring Animation */}
+          <div className="absolute inset-0 h-16 w-16 animate-ping rounded-full border-4 border-primary/30"></div>
         </div>
-        <p className="text-lg font-medium text-primary animate-pulse font-headline">
-          Loading YourCampus...
-        </p>
+        
+        <div className="text-center space-y-2">
+          <p className="text-2xl font-bold text-primary animate-pulse font-headline tracking-tight">
+            YourCampus
+          </p>
+          <p className="text-sm font-medium text-muted-foreground animate-pulse">
+            Finding your perfect crib...
+          </p>
+        </div>
       </div>
     </div>
   );
